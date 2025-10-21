@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO y Metadatos -->
+    <title>La Tiendita Esotérica | Lecturas de Tarot y Rituales</title>
+    <meta name="description" content="Transformá tu vida con lecturas de tarot personalizadas, rituales y velas artesanales. Sesiones online y presenciales para acompañarte en tu camino de autoconocimiento.">
+    <meta name="keywords" content="tarot, esoterismo, rituales, velas, pociones, psicóloga, lectura de tarot, argentina">
+    <meta name="author" content="La Tiendita Esotérica">
+    <link rel="canonical" href="https://www.latienditaesoterica.com"> <!-- REEMPLAZAR con tu URL final -->
+    <link rel="icon" href="https://res.cloudinary.com/dgyjeotoa/image/upload/v1761077820/logo_oa9yhs.png">
+
+    <!-- Tipografías de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Schema para SEO Avanzado -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "La Tiendita Esotérica",
+      "image": "https://res.cloudinary.com/dgyjeotoa/image/upload/v1761077820/logo_oa9yhs.png",
+      "description": "Transforma tu vida a través de la magia y el esoterismo. Velas, pociones y rituales. Servicios personalizados de lectura de tarot.",
+      "url": "https://www.latienditaesoterica.com", <!-- REEMPLAZAR con tu URL final -->
+      "telephone": "+5491123456789", <!-- REEMPLAZAR con un teléfono si aplica -->
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Sobremonte 478",
+        "addressLocality": "Río Cuarto",
+        "postalCode": "X5800",
+        "addressRegion": "Córdoba",
+        "addressCountry": "AR"
+      },
+      "sameAs": [
+        "https://www.instagram.com/latiendita.esoterica/"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "url": "https://wa.link/veeve9", <!-- REEMPLAZAR con tu link de WhatsApp final -->
+        "contactType": "customer service"
+      }
+    }
+    </script>
+
+    <style>
+        /* --- VARIABLES GLOBALES Y RESET --- */
+        :root {
+            --bg-dark: #0B0A0A;
+            --purple-dominant: #8E0A73;
+            --pink-secondary: #C93B9F;
+            --gold-accent: #FFD166;
+            --gold-soft: #D4AF37;
+            --text-light: #F5F3F4;
+
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+
+            --transition-fast: 280ms cubic-bezier(.16,.84,.44,1);
+            --transition-slow: 450ms cubic-bezier(.16,.84,.44,1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* Ajuste para el header sticky */
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            font-weight: 300;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body.loading {
+            overflow: hidden;
+        }
+
+        /* --- PRELOADER --- */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background-color: var(--bg-dark);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+        }
+        .preloader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .preloader__img {
+            width: 80px;
+            height: auto;
+            opacity: 0;
+            animation: fadeIn 1s 0.2s ease-in-out forwards;
+        }
+        .preloader__logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--text-light);
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+        .preloader__progress-bar {
+            width: 150px;
+            height: 2px;
+            background-color: rgba(245, 243, 244, 0.2);
+            border-radius: 1px;
+            overflow: hidden;
+        }
+        .preloader__progress-inner {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--purple-dominant), var(--pink-secondary));
+            border-radius: 1px;
+            transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* --- UTILIDADES Y LAYOUT --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        .section {
+            padding: 6rem 0;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-light);
+        }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); text-align: center; margin-bottom: 3rem;}
+        h3 { font-size: 1.75rem; margin-bottom: 1rem; }
+        p { margin-bottom: 1rem; max-width: 65ch; }
+        a { color: var(--gold-accent); text-decoration: none; transition: color var(--transition-fast); }
+        a:hover { color: var(--text-light); }
+
+        /* --- BOTONES --- */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+            text-align: center;
+        }
+        .btn--primary {
+            background-color: var(--gold-accent);
+            color: var(--bg-dark);
+        }
+        .btn--primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 209, 102, 0.2);
+        }
+        .btn--secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border-color: var(--text-light);
+        }
+        .btn--secondary:hover {
+            background-color: var(--text-light);
+            color: var(--bg-dark);
+            transform: translateY(-4px);
+        }
+
+        /* --- HEADER --- */
+        .header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            padding: 1.5rem 0;
+            transition: background-color var(--transition-fast), box-shadow var(--transition-fast), padding var(--transition-fast);
+        }
+        .header.sticky {
+            padding: 1rem 0;
+            background-color: rgba(11, 10, 10, 0.7);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav__logo img {
+            height: 50px;
+            width: auto;
+            transition: height var(--transition-fast);
+        }
+        .header.sticky .nav__logo img {
+            height: 40px;
+        }
+        .nav__menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav__link {
+            font-weight: 400;
+            position: relative;
+        }
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: var(--gold-accent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform var(--transition-fast);
+        }
+        .nav__link:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+        .nav__toggler { display: none; }
+        
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px; /* Offset for header */
+            position: relative;
+            background: radial-gradient(circle at 10% 20%, rgba(142, 10, 115, 0.3), transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(201, 59, 159, 0.2), transparent 50%),
+                        var(--bg-dark);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+        .hero__content {
+            display: grid;
+            grid-template-columns: 1fr;
+            align-items: center;
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        .hero__text {
+            animation: slideUp 0.8s ease-out forwards;
+        }
+        .hero__subtitle {
+            font-size: 1.1rem;
+            color: rgba(245, 243, 244, 0.8);
+            margin: 1.5rem auto 2.5rem;
+        }
+        .hero__actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* --- SECCIONES --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-header p {
+            max-width: 60ch;
+            margin: 1rem auto 0;
+            color: rgba(245, 243, 244, 0.8);
+        }
+
+        /* Sobre mí */
+        .about__content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            align-items: center;
+            gap: 4rem;
+        }
+        .about__image img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 50%;
+            border: 4px solid var(--gold-soft);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .about__text .name {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--gold-accent);
+        }
+
+        /* Servicios */
+        .services__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+            perspective: 1000px;
+        }
+        .service-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            border-color: var(--purple-dominant);
+        }
+        .service-card__icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 1.5rem;
+            color: var(--gold-accent);
+        }
+        .service-card p {
+            font-size: 0.95rem;
+            color: rgba(245, 243, 244, 0.8);
+        }
+        .service-card__meta {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gold-soft);
+        }
+
+        /* --- CTA Banner --- */
+        .cta-banner {
+            text-align: center;
+            margin-top: 5rem;
+            padding: 3rem;
+            background-color: rgba(142, 10, 115, 0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(142, 10, 115, 0.3);
+        }
+        .cta-banner h3 {
+            font-size: 2rem;
+        }
+        .cta-banner p {
+            margin: 1rem auto 2rem;
+        }
+
+        /* Testimonios */
+        .testimonials {
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        .testimonial-card {
+            min-width: 100%;
+            padding: 2rem;
+            text-align: center;
+        }
+        .testimonial-card__text {
+            font-size: 1.25rem;
+            font-style: italic;
+            max-width: 70ch;
+            margin: 0 auto 1.5rem;
+        }
+        .testimonial-card__author {
+            font-weight: 700;
+            color: var(--gold-accent);
+        }
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .slider-btn {
+            background: transparent;
+            border: 1px solid var(--text-light);
+            color: var(--text-light);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+        .slider-btn:hover {
+            background-color: var(--purple-dominant);
+        }
+
+        /* FAQ */
+        .faq__container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .faq-item__question {
+            width: 100%;
+            text-align: left;
+            padding: 1.5rem 0;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-item__icon {
+            transition: transform var(--transition-fast);
+            flex-shrink: 0;
+        }
+        .faq-item__question[aria-expanded="true"] .faq-item__icon {
+            transform: rotate(45deg);
+        }
+        .faq-item__answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .faq-item__answer p {
+            padding-bottom: 1.5rem;
+            color: rgba(245, 243, 244, 0.8);
+        }
+
+        /* --- Contacto --- */
+        .contact__wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255,255,255,0.03);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .contact__content {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+        }
+        .contact__info h3, .contact__form h3 {
+            margin-bottom: 2rem;
+        }
+        .contact__info ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 0;
+        }
+        .contact__info li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .contact__info svg {
+            width: 24px;
+            height: 24px;
+            color: var(--gold-soft);
+            flex-shrink: 0;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .contact__form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: rgba(245, 243, 244, 0.8);
+        }
+        .contact__form input,
+        .contact__form textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+        .contact__form input:focus,
+        .contact__form textarea:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 10px rgba(255, 209, 102, 0.2);
+        }
+        .contact__form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .contact__form .btn {
+            width: 100%;
+        }
+        .contact__map {
+            margin-top: 3rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .contact__map iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            padding: 4rem 0 2rem;
+            background-color: #000;
+            text-align: center;
+        }
+        .footer__logo {
+            margin-bottom: 2rem;
+        }
+        .footer__logo img {
+            height: 60px;
+            width: auto;
+        }
+        .footer__socials {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .footer__social-link svg {
+            width: 24px;
+            height: 24px;
+            transition: transform var(--transition-fast);
+        }
+        .footer__social-link:hover svg {
+            transform: scale(1.2);
+            color: var(--gold-accent);
+        }
+        .footer__copyright {
+            font-size: 0.9rem;
+            color: rgba(245, 243, 244, 0.6);
+        }
+        .footer__disclaimer {
+            font-size: 0.8rem;
+            color: rgba(245, 243, 244, 0.4);
+            max-width: 60ch;
+            margin: 1rem auto 0;
+        }
+        
+        /* --- BOTONES FLOTANTES --- */
+        .floating-buttons {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            z-index: 50;
+        }
+        .floating-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: transform var(--transition-fast);
+            animation: pulse 2s infinite ease-in-out;
+        }
+        .floating-btn:hover {
+            transform: scale(1.1);
+            animation-play-state: paused;
+        }
+        .floating-btn--whatsapp { background-color: #25D366; }
+        .floating-btn--instagram { background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+        .floating-btn svg { width: 24px; height: 24px; }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- ACCESSIBILITY & ANIMATIONS DE SCROLL --- */
+        :focus-visible {
+            outline: 2px solid var(--gold-accent);
+            outline-offset: 4px;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            
+            .nav__menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                justify-content: center;
+                transition: right 0.4s ease-in-out;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.3);
+            }
+            .nav__menu.is-active {
+                right: 0;
+            }
+            .nav__toggler {
+                display: block;
+                z-index: 101;
+                background: none;
+                border: none;
+                cursor: pointer;
+            }
+             .nav__toggler .icon-menu { display: block; }
+            .nav__toggler .icon-close { display: none; }
+            .nav__toggler.is-active .icon-menu { display: none; }
+            .nav__toggler.is-active .icon-close { display: block; }
+
+            .hero__content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero__image-wrapper { order: -1; margin-bottom: 2rem; }
+            .hero__image-wrapper img { transform: rotateY(0deg); max-width: 250px;}
+            .hero__actions { justify-content: center; }
+
+            .about__content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about__image {
+                margin: 0 auto 2rem;
+            }
+
+            .contact__wrapper {
+                padding: 2rem;
+            }
+            .contact__content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .floating-buttons {
+                bottom: 1rem;
+                right: 1rem;
+            }
+            .floating-btn {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body class="loading">
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1761077820/logo_oa9yhs.png" alt="La Tiendita Esotérica Logo" class="preloader__img">
+        <div class="preloader__logo">La Tiendita Esotérica</div>
+        <div class="preloader__progress-bar">
+            <div class="preloader__progress-inner"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1761077820/logo_oa9yhs.png" alt="La Tiendita Esotérica Logo">
+            </a>
+            
+            <ul class="nav__menu" id="nav-menu">
+                <li class="nav__item"><a href="#about" class="nav__link">Sobre mí</a></li>
+                <li class="nav__item"><a href="#services" class="nav__link">Servicios</a></li>
+                <li class="nav__item"><a href="#testimonials" class="nav__link">Testimonios</a></li>
+                <li class="nav__item"><a href="#faq" class="nav__link">FAQ</a></li>
+                <li class="nav__item"><a href="#contact" class="nav__link">Contacto</a></li>
+                <li class="nav__item"><a href="https://wa.link/veeve9" target="_blank" class="btn btn--secondary">Reservá</a></li> <!-- REEMPLAZAR LINK -->
+            </ul>
+
+            <button class="nav__toggler" id="nav-toggler" aria-label="Abrir menú">
+                 <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                 <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero__content container">
+                <div class="hero__text">
+                    <h1>Transformá tu vida con una lectura de tarot personalizada</h1>
+                    <p class="hero__subtitle">Velas, pociones y rituales — sesiones online y presenciales. Atención personalizada para guiarte en tu proceso de cambio y reconexión.</p>
+                    <div class="hero__actions">
+                        <a href="https://wa.link/veeve9" class="btn btn--primary" target="_blank">Reservá tu lectura</a> <!-- REEMPLAZAR LINK -->
+                        <a href="https://wa.link/veeve9" class="btn btn--secondary" target="_blank">Consultar por WhatsApp</a> <!-- REEMPLAZAR LINK -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Mí -->
+        <section class="section" id="about">
+            <div class="container about__content reveal">
+                <div class="about__image">
+                    <img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1761077820/logo_oa9yhs.png" alt="Logo de La Tiendita Esotérica" loading="lazy">
+                </div>
+                <div class="about__text">
+                    <p class="name">[Tu Nombre]</p> <!-- REEMPLAZAR con tu nombre -->
+                    <h3>Terapeuta Holística y Lectora de Tarot</h3>
+                    <p>
+                        <!-- REEMPLAZAR TEXTO: Escribí tu bio personal -->
+                        Hola, soy [Tu Nombre]. Desde hace más de 10 años acompaño a personas como vos en sus procesos de cambio, autoconocimiento y reconexión espiritual. Mi enfoque combina la sabiduría ancestral del tarot con herramientas holísticas para ofrecerte una guía clara, práctica y amorosa.
+                    </p>
+                    <p>
+                        Creo firmemente que la magia es una herramienta de transformación personal al alcance de todos. Juntos podemos develar los mensajes que el universo tiene para vos y crear un camino más alineado con tu propósito.
+                    </p>
+                    <a href="https://wa.link/veeve9" target="_blank" class="btn btn--primary" style="margin-top: 1.5rem;">Agendá una consulta</a> <!-- REEMPLAZAR LINK -->
+                </div>
+            </div>
+        </section>
+        
+        <!-- Servicios -->
+        <section class="section" id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Mis Servicios</h2>
+                    <p>Cada servicio está diseñado para ser una experiencia única y personalizada, adaptada a tus necesidades y momento de vida.</p>
+                </div>
+                <div class="services__grid">
+                    <!-- Servicio 1 -->
+                    <div class="service-card reveal">
+                        <svg class="service-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                        <h3>Lectura de Tarot</h3>
+                        <p>Una sesión profunda para explorar tus preguntas, obtener claridad sobre tu presente y proyectar un futuro más consciente. Usamos el tarot como un espejo del alma.</p>
+                        <p class="service-card__meta">Duración: 60 min.</p>
+                    </div>
+                    <!-- Servicio 2 -->
+                    <div class="service-card reveal" style="transition-delay: 100ms;">
+                         <svg class="service-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l.346.666L12.5 4l.666-.346L14 3.5l.346.666.154.294.666-.346L16 3.5l.346.666.154.294.666-.346L18 3.5l.346.666.154.294.666-.346L20 3.5l.346.666.154.294.666-.346.346-.173.333.635.154.294.333.635L22 5l-.173.346.333.635.154.294.333.635L22.5 7l-.173.346.333.635.154.294.333.635L22.827 9l-.333.635.154.294.333.635L22.827 10l-.333.635.154.294.333.635L22.827 11l-.333.635.154.294.333.635L22.827 12l-.333.635.154.294.333.635L22.827 13l-.333.635.154.294.333.635L22.827 14l-.333.635.154.294.333.635L22.827 15l-.333.635.154.294.333.635L22.5 16l-.173.346.333.635.154.294.333.635L22 17l-.173.346.333.635.154.294.333.635L21.5 18l-.173.346.333.635.154.294.333.635L20.827 19l-.333.635.154.294.333.635L20.827 20l-.333.635.154.294.333.635L20.827 21l-.333.635.154.294.333.635L20 21.31l-.346-.666L19.5 20l-.666.346L18 20.5l-.346-.666-.154-.294-.666.346L16 20.5l-.346-.666-.154-.294-.666.346L14 20.5l-.346-.666-.154-.294-.666.346L12 21.31l-.346-.666L11.5 20l-.666.346L10 20.5l-.346-.666-.154-.294-.666.346L8 20.5l-.346-.666-.154-.294-.666.346L6 20.5l-.346-.666-.154-.294-.666.346L4 21.31l-.346-.666L3.5 20l-.666.346L2 20.5l-.346-.666-.154-.294-.666.346L0 20.5l-.346-.666-.154-.294-.666.346L-2 21.31l-.346-.666L-2.5 20l-.666.346L-4 20.5l-.346-.666-.154-.294-.666.346L-6 20.5l-.346-.666-.154-.294-.666.346L-8 20.5l-.346-.666-.154-.294-.666.346L-10 20.5l-.346-.666-.154-.294-.666.346L-12 21.31l-.346-.666L-12.5 20l-.666.346L-14 20.5l-.346-.666-.154-.294-.666.346L-16 20.5l-.346-.666-.154-.294-.666.346L-18 20.5l-.346-.666-.154-.294-.666.346L-20 20.5l-.346-.666-.154-.294-.666.346L-21.173 19l.333-.635-.154-.294-.333-.635L-21.173 18l.333-.635-.154-.294-.333-.635L-21.173 17l.333-.635-.154-.294-.333-.635L-21.173 16l.333-.635-.154-.294-.333-.635L-21.173 15l.333-.635-.154-.294-.333-.635L-21.173 14l.333-.635-.154-.294-.333-.635L-21.173 13l.333-.635-.154-.294-.333-.635L-21.173 12l.333-.635-.154-.294-.333-.635L-21.173 11l.333-.635-.154-.294-.333-.635L-21.173 10l.333-.635-.154-.294-.333-.635L-21.173 9l.333-.635-.154-.294-.333-.635L-21.5 8l.173-.346-.333-.635-.154-.294-.333-.635L-22 7l.173-.346-.333-.635-.154-.294-.333-.635L-22.5 6l.173-.346-.333-.635-.154-.294-.333-.635L-22 5l.173-.346-.333-.635-.154-.294-.333-.635L-21.5 4l.173-.346-.333-.635-.154-.294-.333-.635L-20.827 3l.333-.635-.154-.294-.333-.635L-20 2.69l.346.666.154.294.666-.346L-18 3.5l.346.666.154.294.666-.346L-16 3.5l.346.666.154.294.666-.346L-14 3.5l.346.666.154.294.666-.346L-12 2.69l.346.666L-11.5 4l.666-.346L-10 3.5l.346.666.154.294.666-.346L-8 3.5l.346.666.154.294.666-.346L-6 3.5l.346.666.154.294.666-.346L-4 3.5l.346.666.154.294.666-.346L-2 2.69l.346.666L-1.5 4l.666-.346L0 3.5l.346.666.154.294.666-.346L2 3.5l.346.666.154.294.666-.346L4 3.5l.346.666.154.294.666-.346L6 3.5l.346.666.154.294.666-.346L8 3.5l.346.666.154.294.666-.346L10 3.5l.346.666.154.294.666-.346L12 2.69z"/></svg>
+                        <h3>Ritual de Velas</h3>
+                        <p>Velas artesanales intencionadas para tus propósitos (amor, abundancia, protección). Incluye una guía para que realices tu propio ritual poderoso en casa.</p>
+                        <p class="service-card__meta">Producto + Guía PDF</p>
+                    </div>
+                    <!-- Servicio 3 -->
+                    <div class="service-card reveal" style="transition-delay: 200ms;">
+                         <svg class="service-card__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <h3>Pociones y Remedios</h3>
+                        <p>Elixires y mezclas herbales personalizadas para equilibrar tu energía, mejorar tu bienestar y acompañar tus procesos emocionales. Magia natural para tu día a día.</p>
+                        <p class="service-card__meta">Consulta + Producto</p>
+                    </div>
+                </div>
+
+                <div class="cta-banner reveal">
+                    <h3>¿Lista para empezar tu transformación?</h3>
+                    <p>Demos el primer paso juntos. Tu guía personalizada te espera.</p>
+                    <a href="https://wa.link/veeve9" class="btn btn--primary" target="_blank">Reservá tu lectura ahora</a> <!-- REEMPLAZAR LINK -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Testimonios -->
+        <section class="section" id="testimonials">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Lo que dicen mis consultantes</h2>
+                </div>
+                <div class="testimonials-slider-wrapper reveal">
+                    <div class="testimonial-slider" id="testimonial-slider">
+                        <!-- Testimonio 1 -->
+                        <div class="testimonial-card">
+                            <p class="testimonial-card__text">"Recomiendo muchísimo la lectura de tarot, 100% acertada. Un lugar increíble, totalmente recomendable."</p>
+                            <p class="testimonial-card__author">— Flor de Loto</p>
+                        </div>
+                        <!-- Testimonio 2 -->
+                        <div class="testimonial-card">
+                            <p class="testimonial-card__text">"Un oasis en Rio Cuarto. Excelente atención y asesoramiento. Encontrás todo para tu mundo espiritual y mágico. Super recomendado."</p>
+                            <p class="testimonial-card__author">— Olga Suárez</p>
+                        </div>
+                        <!-- Testimonio 3 -->
+                        <div class="testimonial-card">
+                            <p class="testimonial-card__text">"¡Muy bello mi encargo de escultura personalizada! La amooooo. La atención muy buena y amable."</p>
+                            <p class="testimonial-card__author">— Aye Aye</p>
+                        </div>
+                    </div>
+                    <div class="slider-controls">
+                        <button class="slider-btn" id="prev-btn" aria-label="Testimonio anterior">&lt;</button>
+                        <button class="slider-btn" id="next-btn" aria-label="Siguiente testimonio">&gt;</button>
+                    </div>
+                </div>
+                <div class="reveal" style="text-align: center; margin-top: 3rem;">
+                    <a href="https://www.google.com/maps/place/La+Tiendita+Esot%C3%A9rica/@-33.1219003,-64.3487635,1611m/data=!3m1!1e3!4m8!3m7!1s0x95d2000d42c6535b:0xd6ae82117e98ee33!8m2!3d-33.1213336!4d-64.3478418!9m1!1b1!16s%2Fg%2F11c3s8hgvx!17m2!4m1!1e3!18m1!1e1?entry=ttu&g_ep=EgoyMDI1MTAxNC4wIKXMDSoASAFQAw%3D%3D" target="_blank" class="btn btn--secondary">Dejá tu opinión y leé más reseñas</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ -->
+        <section class="section" id="faq">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Preguntas Frecuentes</h2>
+                </div>
+                <div class="faq__container reveal">
+                    <!-- Pregunta 1 -->
+                    <div class="faq-item">
+                        <button class="faq-item__question" aria-expanded="false">
+                            <span>¿Cuánto dura una sesión de tarot?</span>
+                            <svg class="faq-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                        <div class="faq-item__answer">
+                            <p>Las lecturas de tarot personalizadas tienen una duración aproximada de 60 minutos. Es un espacio dedicado enteramente a vos, sin apuros, para poder profundizar en tus inquietudes.</p>
+                        </div>
+                    </div>
+                    <!-- Pregunta 2 -->
+                    <div class="faq-item">
+                        <button class="faq-item__question" aria-expanded="false">
+                             <span>¿Cómo puedo reservar una lectura?</span>
+                            <svg class="faq-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                        <div class="faq-item__answer">
+                            <p>Podés reservar muy fácilmente haciendo clic en el botón "Reservá tu lectura" o en cualquiera de los botones de WhatsApp de la página. Te responderé a la brevedad para coordinar día y horario.</p>
+                        </div>
+                    </div>
+                    <!-- Pregunta 3 -->
+                    <div class="faq-item">
+                        <button class="faq-item__question" aria-expanded="false">
+                            <span>¿Hacés envíos de los productos (velas, pociones)?</span>
+                            <svg class="faq-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                        <div class="faq-item__answer">
+                            <p>Sí, realizo envíos a toda Argentina. Una vez que hagas tu pedido, coordinamos los detalles y costos de envío según tu ubicación para que recibas la magia en tu casa.</p>
+                        </div>
+                    </div>
+                    <!-- Pregunta 4 -->
+                    <div class="faq-item">
+                         <button class="faq-item__question" aria-expanded="false">
+                            <span>¿Cuál es la política de cancelación?</span>
+                            <svg class="faq-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                        <div class="faq-item__answer">
+                            <p>Podés reprogramar tu sesión sin costo avisando con al menos 24 horas de anticipación. Las cancelaciones con menos de 24hs de aviso o ausencias no tienen devolución de la seña. ¡Valoremos nuestro tiempo y energía mutuamente!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Contactame</h2>
+                    <p>¿Tenés alguna duda o querés coordinar una sesión? Escribime, estoy para ayudarte en tu camino.</p>
+                </div>
+                <div class="contact__wrapper reveal">
+                    <div class="contact__content">
+                        <div class="contact__info">
+                            <h3>Información de Contacto</h3>
+                            <p>Responderé a tu mensaje lo antes posible, generalmente dentro de las próximas 24hs hábiles.</p>
+                            <ul>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                    <a href="https://wa.link/veeve9" target="_blank">Escribime por WhatsApp</a>
+                                </li>
+                                <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                                    <a href="https://www.instagram.com/latiendita.esoterica/" target="_blank">@latiendita.esoterica</a>
+                                </li>
+                                 <li>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                                    <span>Sobremonte 478, Río Cuarto, Córdoba</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="contact__form">
+                            <h3>O enviame un mensaje directo</h3>
+                            <form action="#" method="POST">
+                                <div class="form-group">
+                                    <label for="name">Nombre</label>
+                                    <input type="text" id="name" name="name" required placeholder="Tu nombre">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" name="email" required placeholder="tuemail@ejemplo.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Mensaje</label>
+                                    <textarea id="message" name="message" rows="4" required placeholder="Escribí tu consulta acá..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn--primary">Enviar Mensaje</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="contact__map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3345.893116348931!2d-64.35246882436449!3d-33.11188357355871!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95d2001a1c11c43d%3A0x6271c6131431627!2sSobremonte%20478%2C%20X5800%20R%C3%ADo%20Cuarto%2C%20C%C3%B3rdoba!5e0!3m2!1sen!2sar!4v1729541315807!5m2!1sen!2sar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación de La Tiendita Esotérica"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__logo">
+                 <img src="https://res.cloudinary.com/dgyjeotoa/image/upload/v1761077820/logo_oa9yhs.png" alt="La Tiendita Esotérica Logo">
+            </div>
+            <div class="footer__socials">
+                <a href="https://wa.link/veeve9" target="_blank" class="footer__social-link" aria-label="WhatsApp"> <!-- REEMPLAZAR LINK -->
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                </a>
+                <a href="https://www.instagram.com/latiendita.esoterica/" target="_blank" class="footer__social-link" aria-label="Instagram"> <!-- REEMPLAZAR LINK -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                </a>
+            </div>
+            <div class="footer__copyright">
+                &copy; <span id="year"></span> La Tiendita Esotérica. Todos los derechos reservados.
+            </div>
+             <p class="footer__disclaimer">
+                ATENCIÓN: Las lecturas y servicios ofrecidos son una guía espiritual y de autoconocimiento. No reemplazan la terapia psicológica ni el tratamiento médico profesional.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Botones Flotantes -->
+    <div class="floating-buttons">
+        <a href="https://wa.link/veeve9" target="_blank" class="floating-btn floating-btn--whatsapp" aria-label="Contactar por WhatsApp"> <!-- REEMPLAZAR LINK -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6,14.2l-1.5-0.8c-0.4-0.2-0.7-0.1-1,0.2l-0.6,0.7c-1.3-0.7-2.4-1.8-3.2-3.2l0.7-0.6c0.3-0.3,0.4-0.6,0.2-1l-0.8-1.5 c-0.2-0.4-0.6-0.5-1-0.3L6,8.1C5.6,8.3,5.4,8.7,5.4,9.1c0,0.1,0,0.2,0,0.3c0,2.9,2.4,5.3,5.3,5.3c0.1,0,0.2,0,0.3,0 c0.4,0,0.8-0.2,1-0.6L16.9,15C17.1,14.8,17,14.4,16.6,14.2z M12,2C6.5,2,2,6.5,2,12s4.5,10,10,10c5.5,0,10-4.5,10-10S17.5,2,12,2z M12,20c-4.4,0-8-3.6-8-8s3.6-8,8-8s8,3.6,8,8S16.4,20,12,20z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/latiendita.esoterica/" target="_blank" class="floating-btn floating-btn--instagram" aria-label="Ver en Instagram"> <!-- REEMPLAZAR LINK -->
+             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12,2C8.7,2,8.2,2,7,2.1c-1.2,0-2.1,0.2-2.9,0.5C3.4,2.9,2.9,3.4,2.6,4.1C2.2,4.9,2.1,5.8,2.1,7 c0,1.2,0,1.7,0.1,3c0,1.2,0.2,2.1,0.5,2.9c0.3,0.7,0.8,1.2,1.5,1.5c0.8,0.3,1.7,0.5,2.9,0.5c1.2,0,1.7,0,3,0.1 c1.2,0,1.7,0,3-0.1c1.2,0,2.1-0.2,2.9-0.5c0.7-0.3,1.2-0.8,1.5-1.5c0.3-0.8,0.5-1.7,0.5-2.9c0-1.2,0-1.7-0.1-3 c0-1.2-0.2-2.1-0.5-2.9C21.1,3.4,20.6,2.9,19.9,2.6C19.1,2.2,18.2,2.1,17,2.1C15.8,2,15.3,2,12,2z M12,4c3.2,0,3.6,0,4.9,0.1 c1.1,0,1.8,0.2,2.2,0.4c0.5,0.2,0.8,0.5,1.1,1.1c0.2,0.5,0.4,1.1,0.4,2.2c0.1,1.3,0.1,1.7,0.1,4.9s0,3.6-0.1,4.9 c0,1.1-0.2,1.8-0.4,2.2c-0.2,0.5-0.5,0.8-1.1,1.1c-0.5,0.2-1.1,0.4-2.2,0.4c-1.3,0.1-1.7,0.1-4.9,0.1s-3.6,0-4.9-0.1 c-1.1,0-1.8-0.2-2.2-0.4c-0.5-0.2-0.8-0.5-1.1-1.1c-0.2-0.5-0.4-1.1-0.4-2.2c-0.1-1.3-0.1-1.7-0.1-4.9s0-3.6,0.1-4.9 c0-1.1,0.2-1.8,0.4-2.2c0.2-0.5,0.5-0.8,1.1-1.1c0.5-0.2,1.1-0.4,2.2,0.4C8.4,4,8.8,4,12,4z M12,7.3c-2.6,0-4.7,2.1-4.7,4.7 s2.1,4.7,4.7,4.7s4.7-2.1,4.7-4.7S14.6,7.3,12,7.3z M12,15c-1.7,0-3-1.3-3-3s1.3-3,3-3s3,1.3,3,3S13.7,15,12,15z M16.9,6.1 c-0.6,0-1.1,0.5-1.1,1.1s0.5,1.1,1.1,1.1s1.1-0.5,1.1-1.1S17.5,6.1,16.9,6.1z"/></svg>
+        </a>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const body = document.body;
+
+        // --- PRELOADER ---
+        const preloader = document.querySelector('.preloader');
+        const progressInner = document.querySelector('.preloader__progress-inner');
+        
+        // Simular carga
+        progressInner.style.width = '100%';
+        setTimeout(() => {
+            preloader.classList.add('loaded');
+            body.classList.remove('loading');
+            // Eliminar el preloader del DOM después de la transición
+            setTimeout(() => {
+                preloader.style.display = 'none';
+            }, 500);
+        }, 1800);
+
+
+        // --- HEADER STICKY ---
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('sticky');
+            } else {
+                header.classList.remove('sticky');
+            }
+        });
+
+        // --- MENÚ MÓVIL ---
+        const navMenu = document.getElementById('nav-menu');
+        const navToggler = document.getElementById('nav-toggler');
+        const navLinks = document.querySelectorAll('.nav__link');
+
+        navToggler.addEventListener('click', () => {
+            navMenu.classList.toggle('is-active');
+            navToggler.classList.toggle('is-active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('is-active');
+                navToggler.classList.remove('is-active');
+            });
+        });
+
+        // --- ANIMACIÓN DE SCROLL ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- SLIDER DE TESTIMONIOS ---
+        const slider = document.getElementById('testimonial-slider');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const slides = document.querySelectorAll('.testimonial-card');
+        let currentIndex = 0;
+
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateSlider();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateSlider();
+        });
+
+        // --- ACORDEÓN DE FAQ ---
+        const faqItems = document.querySelectorAll('.faq-item__question');
+        faqItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const isExpanded = item.getAttribute('aria-expanded') === 'true';
+                item.setAttribute('aria-expanded', !isExpanded);
+                const answer = item.nextElementSibling;
+                if (!isExpanded) {
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                } else {
+                    answer.style.maxHeight = '0px';
+                }
+            });
+        });
+        
+        // --- ACTUALIZAR AÑO DEL FOOTER ---
+        document.getElementById('year').textContent = new Date().getFullYear();
+    });
+    </script>
+</body>
+</html>
+
+
